@@ -1,0 +1,295 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-01-22 18:10:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "shipping_tab",
+  "default_carrier_account",
+  "default_delivery_mode",
+  "default_parcel_weight",
+  "column_break_shipping",
+  "collect_cod_from_invoice",
+  "tracking_sync_interval",
+  "address_tab",
+  "column_break_map",
+  "default_map_lat",
+  "default_map_lng",
+  "default_map_zoom",
+  "map_tile_url",
+  "map_attribution",
+  "place_search_url",
+  "reverse_geocoding_url",
+  "boundaries_section",
+  "local_levels_url",
+  "local_level_types_url",
+  "column_break_boundaries",
+  "local_levels_synced_on",
+  "kataho_section",
+  "enable_kataho",
+  "kataho_base_url",
+  "kataho_api_key",
+  "label_tab",
+  "label_size",
+  "label_width",
+  "label_height",
+  "column_break_label",
+  "label_show_sender",
+  "label_show_qr",
+  "label_show_items",
+  "label_footer"
+ ],
+ "fields": [
+  {
+   "fieldname": "shipping_tab",
+   "fieldtype": "Tab Break",
+   "label": "Shipping"
+  },
+  {
+   "fieldname": "default_carrier_account",
+   "fieldtype": "Link",
+   "label": "Default Carrier Account",
+   "options": "Logistics Carrier Account"
+  },
+  {
+   "default": "Door to Door",
+   "fieldname": "default_delivery_mode",
+   "fieldtype": "Select",
+   "label": "Default Delivery Mode",
+   "options": "Door to Door\nDoor to Branch\nBranch to Door\nBranch to Branch"
+  },
+  {
+   "default": "1",
+   "fieldname": "default_parcel_weight",
+   "fieldtype": "Float",
+   "label": "Default Parcel Weight (kg)"
+  },
+  {
+   "fieldname": "column_break_shipping",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "collect_cod_from_invoice",
+   "fieldtype": "Check",
+   "label": "Collect Outstanding Invoice Amount as COD"
+  },
+  {
+   "default": "30",
+   "fieldname": "tracking_sync_interval",
+   "fieldtype": "Int",
+   "label": "Tracking Sync Interval (minutes)"
+  },
+  {
+   "fieldname": "address_tab",
+   "fieldtype": "Tab Break",
+   "label": "Locations"
+  },
+  {
+   "fieldname": "column_break_map",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "27.7172",
+   "fieldname": "default_map_lat",
+   "fieldtype": "Float",
+   "label": "Default Map Latitude",
+   "precision": "6"
+  },
+  {
+   "default": "85.324",
+   "fieldname": "default_map_lng",
+   "fieldtype": "Float",
+   "label": "Default Map Longitude",
+   "precision": "6"
+  },
+  {
+   "default": "13",
+   "fieldname": "default_map_zoom",
+   "fieldtype": "Int",
+   "label": "Default Map Zoom"
+  },
+  {
+   "default": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+   "fieldname": "map_tile_url",
+   "fieldtype": "Data",
+   "label": "Map Tile URL"
+  },
+  {
+   "default": "© OpenStreetMap contributors",
+   "fieldname": "map_attribution",
+   "fieldtype": "Data",
+   "label": "Map Attribution"
+  },
+  {
+   "default": "https://photon.komoot.io",
+   "fieldname": "place_search_url",
+   "fieldtype": "Data",
+   "label": "Place Search URL"
+  },
+  {
+   "default": "https://nominatim.openstreetmap.org",
+   "fieldname": "reverse_geocoding_url",
+   "fieldtype": "Data",
+   "label": "Address Lookup URL"
+  },
+  {
+   "fieldname": "boundaries_section",
+   "fieldtype": "Section Break",
+   "label": "Local Level Boundaries"
+  },
+  {
+   "default": "https://data.humdata.org/dataset/07db728a-4f0f-4e98-8eb0-8fa9df61f01c/resource/dea34e50-37d5-4e36-98ae-2b7b1b4c43de/download/npl_admin_boundaries.geojson.zip",
+   "fieldname": "local_levels_url",
+   "fieldtype": "Data",
+   "label": "Local Level Boundaries URL",
+   "options": "URL"
+  },
+  {
+   "default": "https://localboundries.oknp.org/data/local-level/nepal.geojson",
+   "fieldname": "local_level_types_url",
+   "fieldtype": "Data",
+   "label": "Local Level Types URL",
+   "options": "URL"
+  },
+  {
+   "fieldname": "column_break_boundaries",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "local_levels_synced_on",
+   "fieldtype": "Datetime",
+   "label": "Last Synced",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kataho_section",
+   "fieldtype": "Section Break",
+   "label": "Kataho"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_kataho",
+   "fieldtype": "Check",
+   "label": "Enable Kataho Codes"
+  },
+  {
+   "default": "https://api.kataho.app",
+   "depends_on": "enable_kataho",
+   "fieldname": "kataho_base_url",
+   "fieldtype": "Data",
+   "label": "Kataho API URL"
+  },
+  {
+   "depends_on": "enable_kataho",
+   "fieldname": "kataho_api_key",
+   "fieldtype": "Password",
+   "label": "Kataho API Key"
+  },
+  {
+   "fieldname": "label_tab",
+   "fieldtype": "Tab Break",
+   "label": "Logistics Shipping Label"
+  },
+  {
+   "default": "4 x 6 in",
+   "fieldname": "label_size",
+   "fieldtype": "Select",
+   "label": "Label Size",
+   "options": "4 x 6 in\n100 x 150 mm\n4 x 4 in\n3 x 5 in\nA6\nA5\nA4\nCustom"
+  },
+  {
+   "depends_on": "eval:doc.label_size=='Custom'",
+   "fieldname": "label_width",
+   "fieldtype": "Float",
+   "label": "Width (mm)",
+   "mandatory_depends_on": "eval:doc.label_size=='Custom'"
+  },
+  {
+   "depends_on": "eval:doc.label_size=='Custom'",
+   "fieldname": "label_height",
+   "fieldtype": "Float",
+   "label": "Height (mm)",
+   "mandatory_depends_on": "eval:doc.label_size=='Custom'"
+  },
+  {
+   "fieldname": "column_break_label",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "label_show_sender",
+   "fieldtype": "Check",
+   "label": "Show Sender"
+  },
+  {
+   "default": "1",
+   "fieldname": "label_show_qr",
+   "fieldtype": "Check",
+   "label": "Show Navigation QR Code"
+  },
+  {
+   "default": "1",
+   "fieldname": "label_show_items",
+   "fieldtype": "Check",
+   "label": "Show Contents"
+  },
+  {
+   "fieldname": "label_footer",
+   "fieldtype": "Small Text",
+   "label": "Footer Text"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-13 17:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Logistics Integration",
+ "name": "Logistics Integration Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Stock Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Delivery Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Stock User"
+  },
+  {
+   "read": 1,
+   "role": "Delivery User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

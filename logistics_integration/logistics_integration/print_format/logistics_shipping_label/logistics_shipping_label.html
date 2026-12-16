@@ -1,0 +1,71 @@
+{%- set settings = frappe.get_cached_doc("Logistics Integration Settings") -%}
+{%- set size = label_page_size(settings) -%}
+{%- set awb = doc.awb_number or doc.name -%}
+{%- set phone = frappe.db.get_value("Contact", doc.delivery_contact_name, "mobile_no") if doc.delivery_contact_name else "" -%}
+{%- set currency = frappe.db.get_value("Company", doc.pickup_company, "default_currency") if doc.pickup_company else None -%}
+<style>
+	@page { size: {{ size }}; margin: 3mm; }
+	.awb { font-family: Arial, Helvetica, sans-serif; color: #000; font-size: 10pt; line-height: 1.3; border: 1.5pt solid #000; }
+	.awb section { margin: 0; padding: 2mm 3mm; border-bottom: 1pt solid #000; }
+	.awb section:last-child { border-bottom: 0; }
+	.awb .row { display: flex; justify-content: space-between; gap: 3mm; }
+	.awb .carrier { font-size: 13pt; font-weight: bold; text-transform: uppercase; }
+	.awb .label { font-size: 7pt; text-transform: uppercase; color: #444; }
+	.awb .barcode { text-align: center; }
+	.awb .barcode svg { display: block; width: 100%; height: 18mm; }
+	.awb .awb-number { font-size: 14pt; font-weight: bold; letter-spacing: 1pt; }
+	.awb .receiver { font-size: 12pt; font-weight: bold; }
+	.awb .cod { border: 1.5pt solid #000; padding: 1.5mm; text-align: center; font-weight: bold; }
+	.awb .qr svg { width: 22mm; height: 22mm; }
+</style>
+<div class="awb">
+	<section class="row">
+		<div>
+			<div class="carrier">{{ (doc.logistics_carrier or doc.carrier or "") | e }}</div>
+			<div>{{ (doc.logistics_delivery_mode or "") | e }}</div>
+		</div>
+		<div style="text-align: right">
+			<div>{{ frappe.utils.format_date(doc.pickup_date) }}</div>
+			<div>{{ doc.name | e }}</div>
+		</div>
+	</section>
+	<section class="barcode">
+		{{ code128_svg(awb) }}
+		<div class="awb-number">{{ awb | e }}</div>
+	</section>
+	<section>
+		<div class="label">{{ _("Deliver to") }}</div>
+		<div class="receiver">{{ (doc.delivery_to or doc.delivery_customer or "") | e }}</div>
+		<div>{{ phone | e }}</div>
+		<div>{{ safe_address_html(doc.delivery_address) }}</div>
+		{%- if doc.kataho_code %}<div>{{ _("Kataho") }}: <b>{{ doc.kataho_code | e }}</b></div>{% endif %}
+		{%- if doc.logistics_destination_point %}<div>{{ _("Hub") }}: <b>{{ doc.logistics_destination_point | e }}</b></div>{% endif %}
+	</section>
+	<section class="row">
+		<div style="flex: 1">
+			{%- if settings.label_show_items %}
+			<div class="label">{{ _("Contents") }}</div>
+			<div>{{ (doc.description_of_content or "") | e }}</div>
+			{%- endif %}
+			<div>{{ _("Weight") }}: {{ doc.total_weight or "-" }} kg &middot; {{ _("Pieces") }}: {{ doc.shipment_parcel | sum(attribute="count") or 1 }}</div>
+			<div class="cod" style="margin-top: 2mm">
+				{%- if doc.logistics_cod_amount %}{{ _("Collect") }} {{ frappe.utils.fmt_money(doc.logistics_cod_amount, currency=currency) }}
+				{%- else %}{{ _("Prepaid - do not collect") }}{% endif %}
+			</div>
+		</div>
+		{%- if settings.label_show_qr %}
+		{%- set nav = navigation_url(doc) %}
+		{%- if nav %}<div class="qr">{{ qr_svg(nav) }}</div>{% endif %}
+		{%- endif %}
+	</section>
+	{%- if settings.label_show_sender %}
+	<section>
+		<div class="label">{{ _("From") }}</div>
+		<div><b>{{ (doc.pickup or doc.pickup_company or "") | e }}</b></div>
+		<div>{{ safe_address_html(doc.pickup_address) }}</div>
+	</section>
+	{%- endif %}
+	{%- if settings.label_footer %}
+	<section style="font-size: 8pt">{{ settings.label_footer | e }}</section>
+	{%- endif %}
+</div>
